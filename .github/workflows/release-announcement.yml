@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   announce:
-    if: ${{ !github.event.release.prerelease && !github.event.release.draft }}
+    if: ${{ !github.event.release.prerelease && !github.event.release.draft && github.event.release.tag_name != 'v1.3.17' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
